@@ -203,16 +203,18 @@ header.transparent-mode.scrolled { background:rgba(20,24,26,.92); box-shadow:0 2
   display:inline-flex; align-items:center; gap:8px; background:rgba(247,245,240,.14);
   border:1px solid rgba(255,255,255,.35); -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px);
   padding:8px 8px; border-radius:var(--radius-pill); font-size:12px; font-weight:600;
-  margin-bottom:22px; letter-spacing:.3px;
+  margin-bottom:16px; letter-spacing:.3px;
 }
 .hero-badge svg{ flex-shrink:0; }
-.hero h1{ color:#fff; margin-bottom:20px; max-width:25ch; }
+/* Smaller hero copy so more of the video shows. Was the global h1 clamp(2rem, 1.55rem + 2.2vw, 4rem)
+   (~56px desktop / 32px mobile) and .body-lg (16-18px). Tune the two clamp() values to taste. */
+.hero h1{ color:#fff; margin-bottom:14px; max-width:25ch; font-size:clamp(1.5rem, 1.15rem + 1.6vw, 2.5rem); line-height:1.1; }
 .hero-line{ display:block; overflow:hidden; }
 .hero-line-inner{ display:block; transform:translateY(100%); animation:hero-line-reveal .9s var(--ease) forwards; }
 .hero-line:nth-child(2) .hero-line-inner{ animation-delay:.1s; }
 .hero-line:nth-child(3) .hero-line-inner{ animation-delay:.2s; }
 @keyframes hero-line-reveal{ from{ transform:translateY(100%); } to{ transform:translateY(0); } }
-.hero-sub{ max-width:70ch; color:rgba(255,255,255,.88); margin-bottom:34px; }
+.hero-sub{ max-width:62ch; color:rgba(255,255,255,.88); margin-bottom:26px; font-size:clamp(.875rem, .82rem + .25vw, 1rem); line-height:1.55; }
 .hero-ctas{ display:flex; flex-wrap:wrap; gap:14px; }
 
 /* rope signature divider between hero and activities */

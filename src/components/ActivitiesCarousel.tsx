@@ -1,6 +1,7 @@
 'use client'
 
 import Image from '@/components/SanityImage'
+import Link from 'next/link'
 import { useEffect, useRef, useState } from 'react'
 import { useReducedMotion } from './useReducedMotion'
 
@@ -153,7 +154,7 @@ export default function ActivitiesCarousel() {
         >
           {activities.map((a, i) => (
             <div className="activity-card" key={a.title} inert={isMobile && i !== activeIndex}>
-              <a href={a.href} className="activity-card-link">
+              <Link href={a.href} className="activity-card-link">
                 <Image
                   src={a.image}
                   alt={a.alt}
@@ -166,7 +167,7 @@ export default function ActivitiesCarousel() {
                   <h3>{a.title}</h3>
                   <p>{a.description}</p>
                 </div>
-              </a>
+              </Link>
             </div>
           ))}
         </div>
