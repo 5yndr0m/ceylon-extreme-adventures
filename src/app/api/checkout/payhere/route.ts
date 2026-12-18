@@ -52,8 +52,8 @@ export async function POST(req: NextRequest) {
   const [firstName, ...rest] = (booking.fullName || 'Guest').split(' ')
 
   return NextResponse.json({
-    // Sandbox URL while testing — switch to https://www.payhere.lk/pay/checkout for production
-    checkoutUrl: 'https://sandbox.payhere.lk/pay/checkout',
+    // Production checkout URL
+    checkoutUrl: 'https://www.payhere.lk/pay/checkout',
     fields: {
       merchant_id: merchantId,
       return_url: `${process.env.NEXT_PUBLIC_SITE_URL}/booking-confirmed?booking_id=${booking._id}`,
